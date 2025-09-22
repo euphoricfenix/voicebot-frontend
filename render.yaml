@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: agent-frontend
+    env: node
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_APP_CONFIG_ENDPOINT
+        value: https://agent-backend.onrender.com/api/connection-details
